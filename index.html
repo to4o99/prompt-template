@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Architect</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Smooth transition for accordion */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 1000px; /* Arbitrary large height for opening */
+            opacity: 1;
+            overflow: hidden;
+        }
+        .accordion-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .chevron {
+            transition: transform 0.2s;
+        }
+        .chevron.rotate {
+            transform: rotate(180deg);
+        }
+        /* Fade effect for disabled sections in UI */
+        .section-disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i data-lucide="sparkles" class="h-6 w-6 text-indigo-200"></i>
+                <h1 class="text-xl font-bold tracking-tight">Prompt Architect</h1>
+            </div>
+            <div class="text-sm font-medium text-indigo-100 hidden sm:block">
+                Structured Prompt Generator
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- Left Column: Editor -->
+            <div class="lg:col-span-7 space-y-6">
+
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-lg font-semibold text-slate-700">Builder</h2>
+                    <button id="reset-btn" class="text-sm text-slate-500 hover:text-red-600 flex items-center space-x-1 transition-colors">
+                        <i data-lucide="rotate-ccw" class="h-3 w-3"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+
+                <!-- Section 1: Role & Objective (OPEN DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-role">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-role', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-indigo-100 text-indigo-600 icon-box">
+                                <i data-lucide="user" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">1. Role & Objective</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron rotate h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-role" class="accordion-content px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="includeRole" checked class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm font-medium text-slate-700">Include this section</span>
+                            </label>
+                        </div>
+                        <div id="content-role" class="space-y-4 transition-opacity duration-200">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Role Persona</label>
+                                <div class="flex gap-2 flex-wrap mb-2" id="role-presets">
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Best-Selling Ghostwriter">Best-Selling Ghostwriter</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Top-Tier Management Consultant">Top-Tier Management Consultant</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Educational Tutor">Educational Tutor</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Senior Software Architect">Senior Software Architect</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Critical Skeptic and Debater">Critical Skeptic and Debater</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Data Analyst">Data Analyst</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="role" data-value="Conflict Resolution Specialist">Conflict Resolution Specialist</button>
+                                </div>
+                                <input type="text" id="role" placeholder="e.g. Senior Software Architect" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Action Verb</label>
+                                    <select id="objectiveAction" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border bg-white">
+                                        <option value="">Select Action...</option>
+                                        <option value="Explain complex concepts">Explain complex concepts</option>
+                                        <option value="Brainstorm ideas">Brainstorm ideas</option>
+                                        <option value="Extract specific data">Extract specific data</option>
+                                        <option value="Identify anomalies">Identify anomalies</option>
+                                        <option value="Summarize key findings">Summarize key findings</option>
+                                        <option value="Draft">Draft</option>
+                                        <option value="Generate">Generate</option>
+                                        <option value="Refactor">Refactor</option>
+                                        <option value="Proofread">Proofread</option>
+                                        <option value="Critique">Critique</option>
+                                        <option value="Translate">Translate</option>
+                                        <option value="Convert">Convert</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Format</label>
+                                    <input type="text" id="objectiveFormat" placeholder="e.g. a Python script, an essay" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Core Topic</label>
+                                <input type="text" id="objectiveTopic" placeholder="e.g. regarding the Q3 sales decline" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Context & Constraints (OPEN DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-context">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-context', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-indigo-100 text-indigo-600 icon-box">
+                                <i data-lucide="settings" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">2. Context & Constraints</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron rotate h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-context" class="accordion-content px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="includeContext" checked class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm font-medium text-slate-700">Include this section</span>
+                            </label>
+                        </div>
+                        <div id="content-context" class="space-y-4 transition-opacity duration-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Who (Audience)</label>
+                                    <input type="text" id="audience" placeholder="e.g. Senior Management" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">What (Topic)</label>
+                                    <input type="text" id="topic" placeholder="e.g. Unit Testing Guide" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Where (Medium)</label>
+                                    <input type="text" id="medium" placeholder="e.g. LinkedIn Post" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Why (Goal)</label>
+                                    <input type="text" id="goal" placeholder="e.g. To persuade them" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">When (Scenario)</label>
+                                <input type="text" id="scenario" placeholder="e.g. Crisis mode" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100">
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Tone</label>
+                                <div class="flex gap-2 flex-wrap mb-2">
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Direct">Direct</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Professional">Professional</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Conversational">Conversational</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Persuasive">Persuasive</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Creative ">Creative </button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="tone" data-value="Academic">Academic</button>
+                                </div>
+                                <input type="text" id="tone" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Length Constraint</label>
+                                <input type="text" id="length" placeholder="e.g. Under 200 words, 3 bullet points, A 2-minute reading time" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Grounding (Optional)</label>
+                                <input type="text" id="grounding" placeholder="e.g. Use ONLY provided text" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Input Source (CLOSED DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-input">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-input', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-slate-100 text-slate-500 icon-box">
+                                <i data-lucide="file-text" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">3. Input Source</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-input" class="accordion-content collapsed px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="includeInput" class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm font-medium text-slate-700">Include this section</span>
+                            </label>
+                        </div>
+                        <div id="content-input" class="space-y-3 transition-opacity duration-200 section-disabled">
+                            <div class="flex space-x-4 mb-2">
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="inputSourceType" value="paste" checked class="input-trigger text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-sm text-slate-700">Paste Text</span>
+                                </label>
+                                <label class="flex items-center cursor-pointer">
+                                    <input type="radio" name="inputSourceType" value="file" class="input-trigger text-indigo-600 focus:ring-indigo-500">
+                                    <span class="ml-2 text-sm text-slate-700">File/Attachment</span>
+                                </label>
+                            </div>
+                            <textarea id="inputContent" rows="4" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border font-mono text-slate-600" placeholder="Paste context here..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Instructions (CLOSED DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-instructions">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-instructions', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-slate-100 text-slate-500 icon-box">
+                                <i data-lucide="list" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">4. Instructions (CoT)</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-instructions" class="accordion-content collapsed px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="includeInstructions" class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm font-medium text-slate-700">Include this section</span>
+                            </label>
+                        </div>
+                        <div id="content-instructions" class="space-y-2 transition-opacity duration-200 section-disabled">
+                            <p class="text-xs text-slate-500">Edit the step-by-step logic the AI should follow.</p>
+                            <textarea id="instructions" rows="5" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border font-mono">Analyze the [Input] to identify key themes/data.
+Draft an initial version focusing on [Key Goal, e.g., accuracy].
+Refine the output to strictly meet the [Constraints].
+Output only the final result.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Output Format (CLOSED DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-output">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-output', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-slate-100 text-slate-500 icon-box">
+                                <i data-lucide="layout-template" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">5. Output Format</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-output" class="accordion-content collapsed px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="mb-4 pb-4 border-b border-slate-100">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="includeOutput" class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm font-medium text-slate-700">Include this section</span>
+                            </label>
+                        </div>
+                        <div id="content-output" class="space-y-3 transition-opacity duration-200 section-disabled">
+                            <div class="flex gap-2 flex-wrap mb-2">
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="JSON Format">JSON Format</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="TL;DR/Executive Summary">TL;DR/Executive Summary</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Code Block">Code Block</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Markdown Table">Markdown Table</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Bullet Points">Bullet Points</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Numbered Step-by-Step Guide">Numbered Step-by-Step Guide</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Standard Prose">Standard Prose</button>
+                                <button type="button" class="preset-btn text-xs bg-slate-50 text-slate-600 border border-slate-200 hover:bg-slate-100 px-2 py-1 rounded-md transition-colors" data-target="outputFormat" data-value="Detailed Long-Form Article/Comprehensive Report">Detailed Long-Form Article/Comprehensive Report</button>
+                            </div>
+                            <input type="text" id="outputFormat" placeholder="e.g. JSON Format, Markdown Table..." class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Examples (CLOSED DEFAULT) -->
+                <div class="bg-white rounded-lg border border-slate-200 shadow-sm overflow-hidden transition-all duration-200" id="wrapper-examples">
+                    <button class="w-full flex items-center justify-between px-6 py-4 bg-white hover:bg-slate-50 transition-colors focus:outline-none" onclick="toggleSection('section-examples', this)">
+                        <div class="flex items-center space-x-3">
+                            <div class="p-1.5 rounded-md bg-slate-100 text-slate-500 icon-box" id="icon-examples">
+                                <i data-lucide="sparkles" class="h-5 w-5"></i>
+                            </div>
+                            <span class="font-semibold text-slate-800">6. Examples (Few-Shot)</span>
+                        </div>
+                        <i data-lucide="chevron-up" class="chevron h-4 w-4 text-slate-400"></i>
+                    </button>
+                    <div id="section-examples" class="accordion-content collapsed px-6 pb-6 pt-2 border-t border-slate-50">
+                        <div class="space-y-4">
+                            <label class="flex items-center cursor-pointer">
+                                <input type="checkbox" id="showExample" class="input-trigger rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-slate-700">Include Example in Prompt</span>
+                            </label>
+                            
+                            <div id="example-inputs" class="pl-4 border-l-2 border-slate-200 space-y-3 hidden transition-opacity duration-200">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Example Input</label>
+                                    <textarea id="exampleInput" rows="2" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Example Output</label>
+                                    <textarea id="exampleOutput" rows="3" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Preview -->
+            <div class="lg:col-span-5">
+                <div class="sticky top-24 space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-lg font-semibold text-slate-700">Live Preview</h2>
+                        <button onclick="copyToClipboard()" id="copy-btn" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all">
+                            <i data-lucide="copy" class="h-4 w-4 mr-2"></i>
+                            <span>Copy Prompt</span>
+                        </button>
+                    </div>
+
+                    <div class="relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-indigo-300 to-purple-300 rounded-lg blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                        <div class="relative bg-white border border-slate-200 rounded-lg shadow-sm p-6 overflow-x-auto max-h-[calc(100vh-12rem)] overflow-y-auto">
+                            <pre id="preview-area" class="whitespace-pre-wrap font-mono text-sm text-slate-700 leading-relaxed"></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 border border-blue-100 rounded-md p-4 text-sm text-blue-800">
+                        <p><strong>Tip:</strong> Provide clear constraints. The more specific you are about "Format" and "Tone", the better the AI output will be.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // --- 1. Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updatePreview();
+            setupEventListeners();
+        });
+
+        // --- 2. State & Logic ---
+        
+        const getVal = (id) => document.getElementById(id).value;
+        const setVal = (id, val) => { document.getElementById(id).value = val; };
+        const isChecked = (id) => document.getElementById(id).checked;
+
+        function updatePreview() {
+            // Check inclusions
+            const incRole = isChecked('includeRole');
+            const incContext = isChecked('includeContext');
+            const incInput = isChecked('includeInput');
+            const incInstr = isChecked('includeInstructions');
+            const incOutput = isChecked('includeOutput');
+            const incExamples = isChecked('showExample');
+
+            // 1. Role & Objective
+            const role = getVal('role');
+            const action = getVal('objectiveAction');
+            const format = getVal('objectiveFormat');
+            const topicCore = getVal('objectiveTopic');
+
+            // 2. Context
+            const audience = getVal('audience');
+            const topic = getVal('topic');
+            const medium = getVal('medium');
+            const goal = getVal('goal');
+            const scenario = getVal('scenario');
+            
+            // Constraints
+            const tone = getVal('tone');
+            const length = getVal('length');
+            const grounding = getVal('grounding');
+
+            // 3. Input
+            const inputType = document.querySelector('input[name="inputSourceType"]:checked').value;
+            const inputContent = getVal('inputContent');
+            
+            // 4. Instructions
+            const instructions = getVal('instructions');
+            
+            // 5. Output
+            const outputFormat = getVal('outputFormat');
+
+            // 6. Examples
+            const exInput = getVal('exampleInput');
+            const exOutput = getVal('exampleOutput');
+
+            // --- Construction ---
+            let prompt = "";
+            let sectionCounter = 1;
+
+            // SECTION 1: ROLE
+            if (incRole) {
+                // New logic: Only include format/topic if they exist
+                let objectiveLine = `Your task is to ${action || "[Action]"}`;
+                if (format) objectiveLine += ` ${format}`;
+                if (topicCore) objectiveLine += ` ${topicCore}`;
+                objectiveLine += ".";
+
+                prompt += `### ${sectionCounter++}. ROLE & OBJECTIVE\n`;
+                prompt += `**Role:** You are an expert ${role || "[Role]"}.\n`;
+                prompt += `**Objective:** ${objectiveLine}\n\n`;
+            }
+
+            // SECTION 2: CONTEXT
+            if (incContext) {
+                const contextBullets = [
+                    audience ? `* **Who (Audience):** ${audience}` : null,
+                    topic ? `* **What (Topic):** ${topic}` : null,
+                    medium ? `* **Where (Medium):** ${medium}` : null,
+                    goal ? `* **Why (Goal):** ${goal}` : null,
+                    scenario ? `* **When (Scenario):** ${scenario}` : null,
+                ].filter(Boolean).join('\n');
+
+                const constraintsBullets = [
+                    tone ? `- **Tone:** ${tone}` : null,
+                    length ? `- **Length:** ${length}` : null,
+                    grounding ? `- **Grounding:** ${grounding}` : null,
+                ].filter(Boolean).join('\n');
+
+                prompt += `### ${sectionCounter++}. CONTEXT & CONSTRAINTS\n`;
+                if (contextBullets) prompt += `**Context:**\n${contextBullets}\n`;
+                
+                // New Logic: Only show constraints header if there are constraints
+                if (constraintsBullets) {
+                    prompt += `**Constraints:**\n${constraintsBullets}\n`;
+                } else {
+                    // Previous fallback "- [No specific constraints added]" is removed as per instruction
+                    // prompt += `**Constraints:**\n- [No specific constraints added]\n`;
+                }
+                
+                prompt += `\n\n`;
+            }
+
+            // SECTION 3: INPUT
+            if (incInput) {
+                prompt += `### ${sectionCounter++}. INPUT SOURCE\n`;
+                if (inputType === 'paste') {
+                    prompt += inputContent ? `"""\n${inputContent}\n"""` : `[Paste text here]`;
+                } else {
+                    prompt += `Please analyze the attached [PDF/Image/File]. ${inputContent ? `Focus on: ${inputContent}` : ''}`;
+                }
+                prompt += `\n\n`;
+            }
+
+            // SECTION 4: INSTRUCTIONS
+            if (incInstr) {
+                prompt += `### ${sectionCounter++}. INSTRUCTIONS (Chain of Thought)\n`;
+                prompt += `To ensure high quality, follow these steps:\n`;
+                prompt += instructions || "1. [Add steps]";
+                prompt += `\n\n`;
+            }
+
+            // SECTION 5: OUTPUT
+            if (incOutput) {
+                prompt += `### ${sectionCounter++}. OUTPUT FORMAT\n`;
+                prompt += `Please format the response as:\n`;
+                prompt += outputFormat || "[Format]";
+                prompt += `\n\n`;
+            }
+
+            // SECTION 6: EXAMPLES
+            if (incExamples) {
+                prompt += `### ${sectionCounter++}. EXAMPLES\n`;
+                prompt += `Here is the style/format I want:\n`;
+                prompt += `**Input:** ${exInput || "[Example Input]"}\n`;
+                prompt += `**Output:** ${exOutput || "[Example Output]"}\n`;
+            }
+
+            // Render
+            document.getElementById('preview-area').textContent = prompt;
+        }
+
+        // --- 3. Interaction Handlers ---
+
+        function setupEventListeners() {
+            // Text Inputs
+            document.querySelectorAll('.input-field').forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+
+            // Radio & Checkbox
+            document.querySelectorAll('.input-trigger').forEach(input => {
+                input.addEventListener('change', (e) => {
+                    handleTriggerChange(e);
+                    updatePreview();
+                });
+            });
+
+            // Preset Buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.getAttribute('data-target');
+                    const val = btn.getAttribute('data-value');
+                    
+                    setVal(targetId, val);
+                    
+                    // Reset siblings visual
+                    btn.parentElement.querySelectorAll('.preset-btn').forEach(b => {
+                         b.classList.remove('bg-indigo-100', 'text-indigo-700', 'border-indigo-200');
+                         b.classList.add('bg-slate-50', 'text-slate-600', 'border-slate-200');
+                    });
+                    // Active state
+                    btn.classList.remove('bg-slate-50', 'text-slate-600', 'border-slate-200');
+                    btn.classList.add('bg-indigo-100', 'text-indigo-700', 'border-indigo-200');
+
+                    updatePreview();
+                });
+            });
+
+            // Reset
+            document.getElementById('reset-btn').addEventListener('click', () => {
+                if(confirm("Are you sure you want to clear all fields?")) {
+                    document.querySelectorAll('.input-field').forEach(i => i.value = '');
+                    document.getElementById('instructions').value = `Analyze the [Input] to identify key themes/data.\nDraft an initial version focusing on [Key Goal, e.g., accuracy].\nRefine the output to strictly meet the [Constraints].\nOutput only the final result.`;
+                    
+                    // Reset Checkboxes logic
+                    // True: Role, Context. False: Others
+                    const resetMap = {
+                        'includeRole': true,
+                        'includeContext': true,
+                        'includeInput': false,
+                        'includeInstructions': false,
+                        'includeOutput': false,
+                        'showExample': false
+                    };
+
+                    for (const [id, shouldCheck] of Object.entries(resetMap)) {
+                        const el = document.getElementById(id);
+                        el.checked = shouldCheck;
+                        // For triggering UI updates related to checkbox state
+                        if(id !== 'showExample') {
+                            const contentId = id.replace('include', 'content').toLowerCase().replace('contentrole', 'content-role').replace('contentcontext', 'content-context').replace('contentinput', 'content-input').replace('contentinstructions', 'content-instructions').replace('contentoutput', 'content-output');
+                            toggleOpacity(id, contentId);
+                        } else {
+                            handleTriggerChange({target: el});
+                        }
+                    }
+
+                    // Reset Accordion State
+                    // Open: Role, Context. Closed: Others
+                    const accordionMap = {
+                        'section-role': true,
+                        'section-context': true,
+                        'section-input': false,
+                        'section-instructions': false,
+                        'section-output': false,
+                        'section-examples': false
+                    };
+
+                    for (const [sectionId, shouldOpen] of Object.entries(accordionMap)) {
+                        // Find the button associated (it's the previous sibling in DOM)
+                        const content = document.getElementById(sectionId);
+                        const btn = content.previousElementSibling;
+                        setAccordionState(sectionId, btn, shouldOpen);
+                    }
+                    
+                    document.querySelector('input[name="inputSourceType"][value="paste"]').checked = true;
+                    handleTriggerChange({target: document.querySelector('input[name="inputSourceType"][value="paste"]')});
+                    updatePreview();
+                }
+            });
+        }
+
+        function handleTriggerChange(e) {
+            const el = e.target;
+            
+            // Show/Hide Examples
+            if (el.id === 'showExample') {
+                const exDiv = document.getElementById('example-inputs');
+                if (el.checked) exDiv.classList.remove('hidden');
+                else exDiv.classList.add('hidden');
+            }
+
+            // General Section Toggles
+            if (el.id === 'includeRole') toggleOpacity('includeRole', 'content-role');
+            if (el.id === 'includeContext') toggleOpacity('includeContext', 'content-context');
+            if (el.id === 'includeInput') toggleOpacity('includeInput', 'content-input');
+            if (el.id === 'includeInstructions') toggleOpacity('includeInstructions', 'content-instructions');
+            if (el.id === 'includeOutput') toggleOpacity('includeOutput', 'content-output');
+
+            // Input Source Placeholder logic
+            if (el.name === 'inputSourceType') {
+                const textarea = document.getElementById('inputContent');
+                if (el.value === 'paste') {
+                    textarea.placeholder = "Paste context here...";
+                } else {
+                    textarea.placeholder = "Describe the file (e.g., 'Focus on Section X of the PDF')";
+                }
+            }
+        }
+
+        function toggleOpacity(checkboxId, contentId) {
+            const checkbox = document.getElementById(checkboxId);
+            const content = document.getElementById(contentId);
+            if (checkbox.checked) {
+                content.classList.remove('section-disabled');
+            } else {
+                content.classList.add('section-disabled');
+            }
+        }
+
+        // Helper to force accordion state
+        function setAccordionState(sectionId, btn, isOpen) {
+            const content = document.getElementById(sectionId);
+            const iconDiv = btn.querySelector('.icon-box'); // using class now
+            const chevron = btn.querySelector('.chevron');
+
+            if (isOpen) {
+                content.classList.remove('collapsed');
+                chevron.classList.add('rotate');
+                if(iconDiv) {
+                    iconDiv.classList.remove('bg-slate-100', 'text-slate-500');
+                    iconDiv.classList.add('bg-indigo-100', 'text-indigo-600');
+                }
+            } else {
+                content.classList.add('collapsed');
+                chevron.classList.remove('rotate');
+                if(iconDiv) {
+                    iconDiv.classList.remove('bg-indigo-100', 'text-indigo-600');
+                    iconDiv.classList.add('bg-slate-100', 'text-slate-500');
+                }
+            }
+        }
+
+        // Accordion Toggle
+        window.toggleSection = function(sectionId, btn) {
+            const content = document.getElementById(sectionId);
+            const isCollapsed = content.classList.contains('collapsed');
+            setAccordionState(sectionId, btn, isCollapsed); // if collapsed, we open (true)
+        };
+
+        // Copy Logic
+        window.copyToClipboard = function() {
+            const text = document.getElementById('preview-area').textContent;
+            const btn = document.getElementById('copy-btn');
+            const originalHTML = btn.innerHTML;
+
+            navigator.clipboard.writeText(text).then(() => {
+                btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                btn.classList.add('bg-green-600', 'hover:bg-green-700');
+                btn.innerHTML = `<i data-lucide="check" class="h-4 w-4 mr-2"></i><span>Copied!</span>`;
+                lucide.createIcons();
+                setTimeout(() => {
+                    btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                    btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                    btn.innerHTML = originalHTML;
+                    lucide.createIcons();
+                }, 2000);
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+            });
+        };
+
+    </script>
+</body>
+</html>

@@ -83,6 +83,7 @@
                             </label>
                         </div>
                         <div id="content-role" class="space-y-4 transition-opacity duration-200">
+                            <!-- Role Persona -->
                             <div>
                                 <label class="block text-sm font-medium text-slate-700 mb-1">Role Persona</label>
                                 <div class="flex gap-2 flex-wrap mb-2" id="role-presets">
@@ -97,33 +98,31 @@
                                 <input type="text" id="role" placeholder="e.g. Senior Software Architect" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-sm font-medium text-slate-700 mb-1">Action Verb</label>
-                                    <select id="objectiveAction" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border bg-white">
-                                        <option value="">Select Action...</option>
-                                        <option value="Summarize key findings">Summarize key findings</option>
-                                        <option value="Generate">Generate</option>
-                                        <option value="Explain complex concepts">Explain complex concepts</option>
-                                        <option value="Brainstorm ideas">Brainstorm ideas</option>
-                                        <option value="Draft">Draft</option>
-                                        <option value="Proofread">Proofread</option>
-                                        <option value="Translate">Translate</option>
-                                        <option value="Extract specific data">Extract specific data</option>
-                                        <option value="Critique">Critique</option>
-                                        <option value="Convert">Convert</option>
-                                        <option value="Identify anomalies">Identify anomalies</option>
-                                        <option value="Refactor">Refactor</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-sm font-medium text-slate-700 mb-1">Format</label>
-                                    <input type="text" id="objectiveFormat" placeholder="e.g. a Python script, an essay" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
-                                </div>
-                            </div>
+                            <!-- Action Verb (Updated to match Role Persona style) -->
                             <div>
-                                <label class="block text-sm font-medium text-slate-700 mb-1">Core Topic</label>
-                                <input type="text" id="objectiveTopic" placeholder="e.g. regarding the Q3 sales decline" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Action Verb</label>
+                                <div class="flex gap-2 flex-wrap mb-2" id="action-presets">
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Summarize">Summarize</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Generate">Generate</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Explain">Explain</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Brainstorm">Brainstorm</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Draft">Draft</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Proofread ">Proofread </button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Translate">Translate</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Extract">Extract</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Critique">Critique</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Convert">Convert</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Identify anomalies">Identify anomalies</button>
+                                    <button type="button" class="preset-btn text-xs bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 px-2 py-1 rounded-md transition-colors border border-slate-200" data-target="objectiveAction" data-value="Refactor">Refactor</button>
+                                    
+                                </div>
+                                <input type="text" id="objectiveAction" placeholder="e.g. Summarize key findings" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
+                            </div>
+
+                            <!-- Format + Core Topic (Combined) -->
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Format + Core Topic</label>
+                                <input type="text" id="objectiveFormatTopic" placeholder="e.g. a Python script + regarding the Q3 sales decline" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border">
                             </div>
                         </div>
                     </div>
@@ -250,10 +249,8 @@
                         </div>
                         <div id="content-instructions" class="space-y-2 transition-opacity duration-200 section-disabled">
                             <p class="text-xs text-slate-500">Edit the step-by-step logic the AI should follow.</p>
-                            <textarea id="instructions" rows="5" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border font-mono">Analyze the [Input] to identify key themes/data.
-Draft an initial version focusing on [Key Goal, e.g., accuracy].
-Refine the output to strictly meet the [Constraints].
-Output only the final result.</textarea>
+                            <textarea id="instructions" rows="5" class="input-field w-full rounded-md border-slate-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2 border font-mono">1. Analyze the [Input] to identify key themes/data.
+2. </textarea>
                         </div>
                     </div>
                 </div>
@@ -379,8 +376,7 @@ Output only the final result.</textarea>
             // 1. Role & Objective
             const role = getVal('role');
             const action = getVal('objectiveAction');
-            const format = getVal('objectiveFormat');
-            const topicCore = getVal('objectiveTopic');
+            const formatTopic = getVal('objectiveFormatTopic'); // Combined
 
             // 2. Context
             const audience = getVal('audience');
@@ -416,8 +412,7 @@ Output only the final result.</textarea>
             if (incRole) {
                 // New logic: Only include format/topic if they exist
                 let objectiveLine = `Your task is to ${action || "[Action]"}`;
-                if (format) objectiveLine += ` ${format}`;
-                if (topicCore) objectiveLine += ` ${topicCore}`;
+                if (formatTopic) objectiveLine += ` ${formatTopic}`;
                 objectiveLine += ".";
 
                 prompt += `### ${sectionCounter++}. ROLE & OBJECTIVE\n`;

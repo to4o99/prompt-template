@@ -417,11 +417,13 @@
 
                 prompt += `### ${sectionCounter++}. ROLE & OBJECTIVE\n`;
                 prompt += `**Role:** You are an expert ${role || "[Role]"}.\n`;
-                prompt += `**Objective:** ${objectiveLine}\n\n`;
+                prompt += `**Objective:** ${objectiveLine}`;
             }
 
             // SECTION 2: CONTEXT
             if (incContext) {
+                prompt += `\n\n`;
+                
                 const contextBullets = [
                     audience ? `* **Who (Audience):** ${audience}` : null,
                     topic ? `* **What (Topic):** ${topic}` : null,
@@ -446,39 +448,38 @@
                     // Previous fallback "- [No specific constraints added]" is removed as per instruction
                     // prompt += `**Constraints:**\n- [No specific constraints added]\n`;
                 }
-                
-                prompt += `\n\n`;
             }
 
             // SECTION 3: INPUT
             if (incInput) {
+                prompt += `\n\n`;
                 prompt += `### ${sectionCounter++}. INPUT SOURCE\n`;
                 if (inputType === 'paste') {
                     prompt += inputContent ? `"""\n${inputContent}\n"""` : `[Paste text here]`;
                 } else {
                     prompt += `Please analyze the attached [PDF/Image/File]. ${inputContent ? `Focus on: ${inputContent}` : ''}`;
                 }
-                prompt += `\n\n`;
             }
 
             // SECTION 4: INSTRUCTIONS
             if (incInstr) {
+                prompt += `\n\n`;
                 prompt += `### ${sectionCounter++}. INSTRUCTIONS (Chain of Thought)\n`;
                 prompt += `To ensure high quality, follow these steps:\n`;
                 prompt += instructions || "1. [Add steps]";
-                prompt += `\n\n`;
             }
 
             // SECTION 5: OUTPUT
             if (incOutput) {
+                prompt += `\n\n`;
                 prompt += `### ${sectionCounter++}. OUTPUT FORMAT\n`;
                 prompt += `Please format the response as:\n`;
                 prompt += outputFormat || "[Format]";
-                prompt += `\n\n`;
             }
 
             // SECTION 6: EXAMPLES
             if (incExamples) {
+                prompt += `\n\n`;
                 prompt += `### ${sectionCounter++}. EXAMPLES\n`;
                 prompt += `Here is the style/format I want:\n`;
                 prompt += `**Input:** ${exInput || "[Example Input]"}\n`;
